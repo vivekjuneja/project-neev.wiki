@@ -17,13 +17,14 @@ The reason for selecting the above focus areas is to provide a ready to use firs
 # Approach
 
 To be able to accomplish this, and build system that can provide such functionalities, we took the following approach -
+
 1. We setup a Docker Image Registry that will be privately used internally within the development teams.
-2. We also setup a Jenkins CI Server in Master and Slave form that will become the orchestration agent of the build and deployment process.
-3. We setup a Bakery Server that will be used to create standardized Docker Images for the Projects. For any project that uses this Platform, it needs to use these standardized Docker Images for deployment. 
-4. The Bakery Server generates the standard Docker images that will form the basis of any project in the organization. For example:- A Simple Java web Application running behind Apache Tomcat that uses MySQL database, will require standardize base images for Tomcat Application server, and MySQL database. 
-5. All generated Base images are pushed to the Private Docker Registry
-6. We also provisioned a private GIT Repository that will hold all the artifacts that power the Platform including Dockerfiles, Jenkins Configuration, Sample Projects etc.
-7. Each Project that uses the Platform uses Dockerfiles for capturing the steps required to create a running instance of each entity in the Project. For example: For a 3 tier app that has a Web Server, Database and Application Server - there will be three different Dockerfiles, one for each tier. A Docker Compose YAML captures the dependency for an application.
-8. A Jenkins CI and CD Pipeline is created and configured to perform Docker build and Docker push for the post-Build tasks
-9. We setup an Apache Mesos cluster that uses Master and Slave deployment model. Apache Marathon is deployed as the Init Process for the cluster. We will use the Docker as the Containerize for applications deployed on the Marathon-Mesos. 
-10. The Jenkins CI and CD Pipeline is configured to perform deployment via Marathon APIs. 
+1. We also setup a Jenkins CI Server in Master and Slave form that will become the orchestration agent of the build and deployment process.
+1. We setup a Bakery Server that will be used to create standardized Docker Images for the Projects. For any project that uses this Platform, it needs to use these standardized Docker Images for deployment. 
+1. The Bakery Server generates the standard Docker images that will form the basis of any project in the organization. For example:- A Simple Java web Application running behind Apache Tomcat that uses MySQL database, will require standardize base images for Tomcat Application server, and MySQL database. 
+2. All generated Base images are pushed to the Private Docker Registry
+3. We also provisioned a private GIT Repository that will hold all the artifacts that power the Platform including Dockerfiles, Jenkins Configuration, Sample Projects etc.
+1. Each Project that uses the Platform uses Dockerfiles for capturing the steps required to create a running instance of each entity in the Project. For example: For a 3 tier app that has a Web Server, Database and Application Server - there will be three different Dockerfiles, one for each tier. A Docker Compose YAML captures the dependency for an application.
+1. A Jenkins CI and CD Pipeline is created and configured to perform Docker build and Docker push for the post-Build tasks
+1. We setup an Apache Mesos cluster that uses Master and Slave deployment model. Apache Marathon is deployed as the Init Process for the cluster. We will use the Docker as the Containerize for applications deployed on the Marathon-Mesos. 
+1. The Jenkins CI and CD Pipeline is configured to perform deployment via Marathon APIs. 
